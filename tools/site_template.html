@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic English Prompt Builder</title>
+<meta name="description" content="Build a ready-to-use AI prompt that evaluates the English of your academic paper, for any field and any section.">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #d9dee6;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8eff7;
+    --ok: #1d7a46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 36px 20px 30px;
+  }
+  header .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -0.01em; }
+  header p { margin: 0; opacity: 0.9; max-width: 680px; }
+  header .ar { direction: rtl; text-align: right; max-width: 680px; margin-top: 8px; font-size: 0.98rem; opacity: 0.85; }
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none;
+    font-size: 0.88rem;
+  }
+  .flow li {
+    background: rgba(255,255,255,0.14); border-radius: 999px; padding: 4px 12px;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 20px 60px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 22px 18px; margin-bottom: 20px;
+  }
+  .card h2 {
+    margin: 0 0 14px; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;
+  }
+  .step {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 0.9rem; flex: none;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 1.5rem; } }
+  label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+  .hint { color: var(--muted); font-size: 0.83rem; margin-top: 3px; }
+  select, input[type=text], textarea {
+    width: 100%; font: inherit; color: inherit; padding: 9px 10px;
+    border: 1px solid var(--line); border-radius: 7px; background: #fff;
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .choices { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+  .choices label { font-weight: 400; display: flex; align-items: center; gap: 6px; margin: 0; }
+  textarea.paper { min-height: 130px; resize: vertical; }
+  textarea.output {
+    min-height: 320px; font-family: Consolas, "Courier New", monospace; font-size: 0.84rem;
+    background: #fbfcfd; resize: vertical;
+  }
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 7px; padding: 10px 18px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  button.small { padding: 6px 12px; font-size: 0.85rem; }
+  button.ghost { background: var(--accent-soft); color: var(--accent); }
+  button:hover { filter: brightness(1.08); }
+  .status { color: var(--ok); font-size: 0.9rem; font-weight: 600; min-height: 1.2em; }
+  .meta { color: var(--muted); font-size: 0.85rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools a {
+    text-decoration: none; color: var(--accent); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; font-size: 0.88rem; background: #fff;
+  }
+  .tools a:hover { border-color: var(--accent); }
+  .followups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .followups { grid-template-columns: 1fr; } }
+  .fu {
+    border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex;
+    flex-direction: column; gap: 8px;
+  }
+  .fu strong { font-size: 0.95rem; }
+  .fu p { margin: 0; color: var(--muted); font-size: 0.86rem; flex: 1; }
+  .fu .bar { margin-top: 0; }
+  .note {
+    background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; font-size: 0.9rem;
+  }
+  .note ul { margin: 6px 0 0; padding-left: 20px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 20px 40px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Academic English Prompt Builder</h1>
+    <p>Build a ready-to-use prompt that asks any AI tool to evaluate the English of your paper, using the conventions of your field.</p>
+    <p class="ar" lang="ar">أداة لإعداد أمر جاهز يطلب من أي أداة ذكاء اصطناعي تقييم اللغة الإنجليزية في بحثك وفق أعراف تخصصك.</p>
+    <ul class="flow">
+      <li>1. Choose field and section</li>
+      <li>2. Copy the prompt</li>
+      <li>3. Paste into any AI tool</li>
+      <li>4. Get a score out of 40</li>
+      <li>5. Revise and re-check</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="step">1</span>Describe your paper</h2>
+    <div class="grid">
+      <div>
+        <label for="field">Field</label>
+        <select id="field"></select>
+        <div class="hint" id="covers"></div>
+      </div>
+      <div>
+        <label for="discipline">Your specific discipline <span class="meta">(optional)</span></label>
+        <input type="text" id="discipline" placeholder="e.g., Civil Engineering, Clinical Pharmacy">
+      </div>
+      <div>
+        <label for="section">Section you will paste</label>
+        <select id="section"></select>
+      </div>
+      <div>
+        <label for="journal">Target journal or style guide <span class="meta">(optional)</span></label>
+        <input type="text" id="journal" placeholder="e.g., APA 7, IEEE, or the journal's name">
+      </div>
+      <div>
+        <label>English variety</label>
+        <div class="choices">
+          <label><input type="radio" name="variety" value="American" checked> American</label>
+          <label><input type="radio" name="variety" value="British"> British</label>
+        </div>
+      </div>
+      <div>
+        <label>Prompt length</label>
+        <div class="choices">
+          <label><input type="radio" name="version" value="full" checked> Full (recommended)</label>
+          <label><input type="radio" name="version" value="short"> Short</label>
+        </div>
+        <div class="hint">Use Short only if your AI tool limits message length.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Add your text <span class="meta" style="font-weight:400">(optional)</span></h2>
+    <textarea id="paper" class="paper" placeholder="Paste one section of your paper here (up to about 1,500 words), or leave this empty and paste your text into the AI tool after the prompt."></textarea>
+    <div class="hint" id="paperCount">Your text stays in your browser. This page does not send or store anything.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>Copy the prompt and paste it into an AI tool</h2>
+    <textarea id="output" class="output" readonly></textarea>
+    <div class="bar">
+      <button id="copy">Copy prompt</button>
+      <span class="status" id="status"></span>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="bar">
+      <span class="meta">Open a tool:</span>
+      <div class="tools">
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a>
+        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">4</span>Continue in the same chat</h2>
+    <p class="meta" style="margin-top:-6px">After the evaluation, send one of these follow-up prompts.</p>
+    <div class="followups" id="followups"></div>
+  </section>
+
+  <section class="note">
+    <strong>Good practice</strong>
+    <ul>
+      <li>Remove author names, unpublished data and confidential material before pasting into an AI tool, and check the tool's privacy settings.</li>
+      <li>Check every suggestion. AI tools can miss errors or change correct technical terms.</li>
+      <li>Read your target journal's policy on AI tools and disclose their use where required.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Prepared by Dr. Mohammad Bani Hani &middot; <a href="mailto:mbanihani089@gmail.com">mbanihani089@gmail.com</a><br>
+  Full toolkit, rubric, common errors and checklist:
+  <a href="https://github.com/mbanihani089-cell/English-Writing-for-academic-paper">GitHub repository</a>
+</footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const WHOLE = "Whole paper";
+
+DATA.fields.forEach((f, i) => $("field").add(new Option(f.name, i)));
+$("field").add(new Option("Other / not listed", "other"));
+DATA.sections.forEach((s, i) => $("section").add(new Option(s.name, i)));
+$("section").add(new Option(WHOLE, "whole"));
+$("section").selectedIndex = 1; // Abstract
+
+DATA.followups.forEach((f) => {
+  const box = document.createElement("div");
+  box.className = "fu";
+  const firstLine = f.block.split("\n")[0];
+  const preview = firstLine.length > 140 ? firstLine.slice(0, 137) + "..." : firstLine;
+  box.innerHTML = "<strong></strong><p></p><div class='bar'><button class='small ghost'>Copy</button><span class='status'></span></div>";
+  box.querySelector("strong").textContent = f.name;
+  box.querySelector("p").textContent = preview;
+  const btn = box.querySelector("button");
+  const st = box.querySelector(".status");
+  btn.onclick = () => copyText(f.block, st);
+  $("followups").appendChild(box);
+});
+
+function val(name) { return document.querySelector(`input[name=${name}]:checked`).value; }
+
+function build() {
+  const fIdx = $("field").value;
+  const field = fIdx === "other" ? null : DATA.fields[fIdx];
+  const sIdx = $("section").value;
+  const section = sIdx === "whole" ? null : DATA.sections[sIdx];
+  const sectionName = section ? section.name : WHOLE;
+  const discipline = $("discipline").value.trim();
+  const fieldName = discipline || (field ? field.name : "[my field]");
+  const journal = $("journal").value.trim() || "not known";
+  const variety = val("variety");
+  const paper = $("paper").value.trim();
+  $("covers").textContent = field ? "Covers: " + field.covers : "No field add-on will be included.";
+
+  let t;
+  if (val("version") === "short") {
+    t = DATA.short
+      .replace("Field: [ ]", "Field: " + fieldName)
+      .replace("Section: [ ]", "Section: " + sectionName + ". English variety: " + variety);
+  } else {
+    t = DATA.full
+      .replace(/^- Field: .*$/m, "- Field: " + fieldName)
+      .replace(/^- Section pasted: .*$/m, "- Section pasted: " + sectionName)
+      .replace(/^- Target journal or style guide: .*$/m, "- Target journal or style guide: " + journal)
+      .replace(/^- English variety: .*$/m, "- English variety: " + variety)
+      .replace("FIELD ADD-ON\n\n", field ? field.block + "\n\n" : "")
+      .replace("SECTION ADD-ON\n\n", section ? section.block + "\n\n" : "");
+  }
+  if (paper) t = t.replace("[Paste your text here]", paper);
+  $("output").value = t;
+  const words = paper ? paper.split(/\s+/).length : 0;
+  $("paperCount").textContent = paper
+    ? `${words} words` + (words > 1500 ? " (long: consider pasting one section at a time)" : "") + ". Your text stays in your browser."
+    : "Your text stays in your browser. This page does not send or store anything.";
+  $("count").textContent = `${t.length.toLocaleString()} characters`;
+  $("status").textContent = "";
+}
+
+async function copyText(text, statusEl) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = text; document.body.appendChild(tmp); tmp.select();
+    document.execCommand("copy"); tmp.remove();
+  }
+  statusEl.textContent = "Copied";
+  setTimeout(() => { statusEl.textContent = ""; }, 2500);
+}
+
+$("copy").onclick = () => copyText($("output").value, $("status"));
+document.querySelectorAll("select, input, textarea.paper").forEach((el) => {
+  el.addEventListener("input", build);
+  el.addEventListener("change", build);
+});
+build();
+</script>
+</body>
+</html>

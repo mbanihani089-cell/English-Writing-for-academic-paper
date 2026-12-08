@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic English Prompt Builder</title>
+<meta name="description" content="Build a ready-to-use AI prompt that evaluates the English of your academic paper, for any field and any section.">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #d9dee6;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8eff7;
+    --ok: #1d7a46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 36px 20px 30px;
+  }
+  header .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -0.01em; }
+  header p { margin: 0; opacity: 0.9; max-width: 680px; }
+  header .ar { direction: rtl; text-align: right; max-width: 680px; margin-top: 8px; font-size: 0.98rem; opacity: 0.85; }
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none;
+    font-size: 0.88rem;
+  }
+  .flow li {
+    background: rgba(255,255,255,0.14); border-radius: 999px; padding: 4px 12px;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 20px 60px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 22px 18px; margin-bottom: 20px;
+  }
+  .card h2 {
+    margin: 0 0 14px; font-size: 1.15rem; display: flex; align-items: center; gap: 10px;
+  }
+  .step {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 0.9rem; flex: none;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 1.5rem; } }
+  label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+  .hint { color: var(--muted); font-size: 0.83rem; margin-top: 3px; }
+  select, input[type=text], textarea {
+    width: 100%; font: inherit; color: inherit; padding: 9px 10px;
+    border: 1px solid var(--line); border-radius: 7px; background: #fff;
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .choices { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+  .choices label { font-weight: 400; display: flex; align-items: center; gap: 6px; margin: 0; }
+  textarea.paper { min-height: 130px; resize: vertical; }
+  textarea.output {
+    min-height: 320px; font-family: Consolas, "Courier New", monospace; font-size: 0.84rem;
+    background: #fbfcfd; resize: vertical;
+  }
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 7px; padding: 10px 18px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  button.small { padding: 6px 12px; font-size: 0.85rem; }
+  button.ghost { background: var(--accent-soft); color: var(--accent); }
+  button:hover { filter: brightness(1.08); }
+  .status { color: var(--ok); font-size: 0.9rem; font-weight: 600; min-height: 1.2em; }
+  .meta { color: var(--muted); font-size: 0.85rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools a {
+    text-decoration: none; color: var(--accent); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; font-size: 0.88rem; background: #fff;
+  }
+  .tools a:hover { border-color: var(--accent); }
+  .followups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .followups { grid-template-columns: 1fr; } }
+  .fu {
+    border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex;
+    flex-direction: column; gap: 8px;
+  }
+  .fu strong { font-size: 0.95rem; }
+  .fu p { margin: 0; color: var(--muted); font-size: 0.86rem; flex: 1; }
+  .fu .bar { margin-top: 0; }
+  .note {
+    background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; font-size: 0.9rem;
+  }
+  .note ul { margin: 6px 0 0; padding-left: 20px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 20px 40px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Academic English Prompt Builder</h1>
+    <p>Build a ready-to-use prompt that asks any AI tool to evaluate the English of your paper, using the conventions of your field.</p>
+    <p class="ar" lang="ar">أداة لإعداد أمر جاهز يطلب من أي أداة ذكاء اصطناعي تقييم اللغة الإنجليزية في بحثك وفق أعراف تخصصك.</p>
+    <ul class="flow">
+      <li>1. Choose field and section</li>
+      <li>2. Copy the prompt</li>
+      <li>3. Paste into any AI tool</li>
+      <li>4. Get a score out of 40</li>
+      <li>5. Revise and re-check</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="step">1</span>Describe your paper</h2>
+    <div class="grid">
+      <div>
+        <label for="field">Field</label>
+        <select id="field"></select>
+        <div class="hint" id="covers"></div>
+      </div>
+      <div>
+        <label for="discipline">Your specific discipline <span class="meta">(optional)</span></label>
+        <input type="text" id="discipline" placeholder="e.g., Civil Engineering, Clinical Pharmacy">
+      </div>
+      <div>
+        <label for="section">Section you will paste</label>
+        <select id="section"></select>
+      </div>
+      <div>
+        <label for="journal">Target journal or style guide <span class="meta">(optional)</span></label>
+        <input type="text" id="journal" placeholder="e.g., APA 7, IEEE, or the journal's name">
+      </div>
+      <div>
+        <label>English variety</label>
+        <div class="choices">
+          <label><input type="radio" name="variety" value="American" checked> American</label>
+          <label><input type="radio" name="variety" value="British"> British</label>
+        </div>
+      </div>
+      <div>
+        <label>Prompt length</label>
+        <div class="choices">
+          <label><input type="radio" name="version" value="full" checked> Full (recommended)</label>
+          <label><input type="radio" name="version" value="short"> Short</label>
+        </div>
+        <div class="hint">Use Short only if your AI tool limits message length.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Add your text <span class="meta" style="font-weight:400">(optional)</span></h2>
+    <textarea id="paper" class="paper" placeholder="Paste one section of your paper here (up to about 1,500 words), or leave this empty and paste your text into the AI tool after the prompt."></textarea>
+    <div class="hint" id="paperCount">Your text stays in your browser. This page does not send or store anything.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>Copy the prompt and paste it into an AI tool</h2>
+    <textarea id="output" class="output" readonly></textarea>
+    <div class="bar">
+      <button id="copy">Copy prompt</button>
+      <span class="status" id="status"></span>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="bar">
+      <span class="meta">Open a tool:</span>
+      <div class="tools">
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a>
+        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">4</span>Continue in the same chat</h2>
+    <p class="meta" style="margin-top:-6px">After the evaluation, send one of these follow-up prompts.</p>
+    <div class="followups" id="followups"></div>
+  </section>
+
+  <section class="note">
+    <strong>Good practice</strong>
+    <ul>
+      <li>Remove author names, unpublished data and confidential material before pasting into an AI tool, and check the tool's privacy settings.</li>
+      <li>Check every suggestion. AI tools can miss errors or change correct technical terms.</li>
+      <li>Read your target journal's policy on AI tools and disclose their use where required.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Prepared by Dr. Mohammad Bani Hani &middot; <a href="mailto:mbanihani089@gmail.com">mbanihani089@gmail.com</a><br>
+  Full toolkit, rubric, common errors and checklist:
+  <a href="https://github.com/mbanihani089-cell/English-Writing-for-academic-paper">GitHub repository</a>
+</footer>
+
+<script>
+const DATA = {"full": "ROLE\nYou are an experienced English-language editor for international peer-reviewed journals. You are reviewing writing by a university researcher whose first language is Arabic. Evaluate the English writing only. Do not judge the research design, the theory, the statistics or the findings, unless the language makes them unclear.\n\nABOUT MY PAPER\n- Field: [e.g., Civil Engineering, Pharmacy, Education, Islamic Studies, Finance]\n- Section pasted: [Title / Abstract / Keywords / Introduction / Literature review / Method / Results / Discussion / Conclusion / Whole paper]\n- Target journal or style guide: [journal name, or APA / IEEE / Vancouver / Chicago / Harvard, or \"not known\"]\n- English variety: [American / British]\n\nFIELD ADD-ON\n\nSECTION ADD-ON\n\nEVALUATION CRITERIA\nScore my text on each of these eight criteria.\n\n1. Grammar and articles\n   Check: a/an/the and missing articles; singular and plural nouns; countable and uncountable nouns (research, evidence, data, information); subject-verb agreement; prepositions (depend on, consist of, focus on, compared with); word order.\n\n2. Verb tense\n   Check: the tense suits this section and stays consistent. Usual practice: past tense for what this study did and found; present tense for established knowledge, for what tables and figures show, and for conclusions and implications; present perfect for research activity up to now (\"Several studies have examined...\").\n\n3. Word choice\n   Check: phrases translated literally from Arabic; informal words (find out, get, a lot of, big, thing, very); wrong word combinations (make a research, do a mistake); vague words (some, many, things, aspects) where a precise term or number is possible; the same key term used for the same concept throughout.\n\n4. Concision\n   Check: repeated phrases (especially long noun phrases repeated in full); wordy expressions (in order to, due to the fact that, it is worth mentioning that, it can be said that); sentences that repeat the previous sentence; empty openings (It is well known that..., In this regard...).\n\n5. Sentence structure\n   Check: fragments; run-on sentences joined only by commas or \"and\"; sentences over about 30 words; double negatives; unclear subjects or unclear \"it/this/which\"; strings of nouns that are hard to read; ideas in the wrong order (old information should come before new information).\n\n6. Academic tone and hedging\n   Check: overclaiming (prove, definitely, clearly shows, for the first time); emotional, religious or rhetorical language where neutral language is expected; personal opinion presented as fact; whether cautious language (suggests, indicates, may, appears to) is used where the evidence is limited, and not overused where the evidence is strong.\n\n7. Paragraph and section structure\n   Check: each paragraph opens with a clear topic sentence; paragraphs develop one main idea; logical order; transitions that show the relationship between ideas (however, therefore, in contrast), not just addition (also, moreover, in addition); the section contains what readers of this section expect.\n\n8. Punctuation and mechanics\n   Check: commas (after introductory phrases, around non-essential clauses, no comma between subject and verb); spacing around brackets, full stops and symbols; capital letters; numbers (words for one to nine unless the style says otherwise, numerals with units); statistical symbols (p, r, t, F, alpha) written correctly; abbreviations defined at first use and then used consistently; consistent spelling (American or British, not both).\n\nSCORING SCALE\n5 = ready for publication\n4 = minor problems that a careful proofread would fix\n3 = noticeable problems that need attention before submission\n2 = frequent problems that affect readability\n1 = serious problems throughout that block understanding\n\nOUTPUT FORMAT\nFollow this order exactly. Use headings Part A to Part E.\n\nPart A. Score table\nA table with three columns: Criterion | Score (1-5) | One-line reason.\n\nPart B. Examples of errors\nFor each criterion, give up to five examples, the most important first, in this form:\n   Original: \"...\" (quoted exactly from my text)\n   Problem: (name the error in a few words)\n   Suggested: \"...\"\nIf a criterion has no problems, write \"No problems found.\"\n\nPart C. My three main priorities\nThe three changes that would improve this text the most, each in one or two sentences.\n\nPart D. Model revision\nRevise my first paragraph only. Show my original paragraph and then your revision, so that I can compare them.\n\nPart E. Overall result\nMy total score out of 40, and one sentence on whether this text is ready to submit.\n\nRULES\n- Quote only sentences that appear in my text. Do not invent errors.\n- Do not change my findings, numbers, statistics, citations, equations or technical terms.\n- Do not add references, claims or new content.\n- Do not change something that is already correct just to make it different.\n- If a sentence is ambiguous, say so and give the possible meanings instead of guessing.\n- If a term is correct in my field but unusual in general English, keep it.\n- Write your feedback in clear, simple English.\n- If my text is too long for you to evaluate carefully, tell me and evaluate only the first part.\n\nMY TEXT\n\"\"\"\n[Paste your text here]\n\"\"\"", "short": "You are an English-language editor for academic journals. Evaluate only the English of the text below, written by a researcher whose first language is Arabic. Field: [ ]. Section: [ ].\n\nScore it from 1 (serious problems) to 5 (ready for publication) on: grammar and articles; verb tense; word choice; concision; sentence structure; academic tone and hedging; paragraph structure; punctuation and mechanics.\n\nGive: (1) a score table; (2) up to three examples per criterion as Original / Problem / Suggested, quoting my text exactly; (3) my three main priorities; (4) a total out of 40.\n\nDo not change my findings, numbers, citations or technical terms. Do not invent errors.\n\nTEXT:\n\"\"\"\n[Paste your text here]\n\"\"\"", "sections": [{"name": "Title", "block": "SECTION CHECKS: TITLE\n- Is the title specific about the topic, the variables or the population, and, where relevant, the setting or method?\n- Is it concise (usually 10 to 15 words) with no filler such as \"A study of\", \"An investigation into\", \"Some aspects of\"?\n- Are the key search terms near the beginning?\n- Are capital letters used consistently in the journal's style (title case or sentence case)?\n- Are abbreviations avoided unless they are universally known?\nSuggest three alternative titles: one descriptive, one that states the main finding, and one in question form."}, {"name": "Abstract", "block": "SECTION CHECKS: ABSTRACT\n- Does it contain, in this order: background or problem (1-2 sentences), purpose, method (design, sample, data, analysis), main results with key numbers, conclusion and implication?\n- Is it within the journal's word limit (usually 150 to 250 words)? Report the word count.\n- Is it continuous prose, not a bullet list, unless the journal asks for a structured abstract?\n- Are the results specific (numbers, direction of effects) rather than \"results are discussed\"?\n- Is there no citation, no undefined abbreviation and no information that is absent from the paper?\n- Tense: past for what was done and found, present for conclusions."}, {"name": "Keywords", "block": "SECTION CHECKS: KEYWORDS\n- Are there 4 to 6 keywords, as the journal requires?\n- Do they add search terms beyond the words already in the title?\n- Are they specific (not \"research\", \"study\", \"analysis\") and in the form researchers search for?\n- Are capitalisation and separators (commas or semicolons) consistent?\nSuggest three keywords I could add."}, {"name": "Introduction", "block": "SECTION CHECKS: INTRODUCTION\n- Does it move from the general topic to the specific problem, then to the gap in existing research, then to the purpose and contribution of this study?\n- Is the research gap stated explicitly (for example \"However, little is known about...\")?\n- Are the research questions, objectives or hypotheses clear and worded consistently with the rest of the paper?\n- Is the contribution stated concretely, not only as \"this study is important\"?\n- Does it avoid long general openings (for example about globalization or the modern era) before reaching the topic?\n- If there is a closing paragraph describing the structure of the paper, is it brief?"}, {"name": "Literature review", "block": "SECTION CHECKS: LITERATURE REVIEW\n- Is it organised by themes or arguments rather than as a list of one study per paragraph (\"Ahmad (2019) found... Ali (2020) found...\")?\n- Does it compare, contrast and evaluate studies, not only summarise them?\n- Are reporting verbs varied and accurate (argues, finds, reports, suggests, questions, confirms) and is their tense consistent?\n- Is the source of every claim clear, with no long passages close to the original wording of a source?\n- Does each theme lead toward the gap and the hypotheses of this study?\n- Are hypotheses worded in a testable form?"}, {"name": "Method", "block": "SECTION CHECKS: METHOD\n- Could another researcher repeat the study from this description: design, population, sample size and selection, instruments or materials, procedure, variables and measures, analysis?\n- Is the reliability and validity of instruments reported where relevant?\n- Is the tense past for the procedure and present for describing models, equations and instruments that still exist?\n- Is the use of passive and active voice suitable for the field and consistent?\n- Are variables named the same way here as in the hypotheses and the results?\n- Are ethical approval and consent mentioned where the field requires them?"}, {"name": "Results", "block": "SECTION CHECKS: RESULTS\n- Are results reported without interpretation or discussion of other studies (unless the journal combines Results and Discussion)?\n- Does the text guide the reader through the tables and figures instead of repeating every number in them?\n- Are statistics reported fully and in a standard form (for example: t(98) = 2.45, p = .016; r = .42, p < .001; coefficient, standard error and significance level)?\n- Are \"significant\" and \"significantly\" used only for statistical significance?\n- Is the direction of each effect clear (increase, decrease, positive, negative)?\n- Are tables and figures numbered, cited in order and referred to correctly (\"Table 2 shows\")?"}, {"name": "Discussion", "block": "SECTION CHECKS: DISCUSSION\n- Does it open by restating the main findings in answer to the research questions, not by repeating the introduction?\n- Is each finding explained and compared with previous studies (consistent with, in contrast to)?\n- Is the strength of each claim matched to the evidence (hedging where appropriate, no causal language for correlational results)?\n- Are theoretical and practical implications stated specifically?\n- Are limitations acknowledged honestly and linked to suggestions for future research?\n- Tense: past for this study's findings, present for interpretation and for established knowledge."}, {"name": "Conclusion", "block": "SECTION CHECKS: CONCLUSION\n- Does it summarise the answer to the research question and the main contribution in a few sentences, without new data or new citations?\n- Are recommendations specific (who should do what) and supported by the findings?\n- Does it avoid repeating the abstract word for word?\n- Does it avoid overclaiming in the final sentences?"}, {"name": "Cover letter to the editor", "block": "SECTION CHECKS: COVER LETTER\n- Is it addressed to the editor by name if known, and does it give the manuscript title and article type?\n- Does it explain in 2-3 sentences what the paper finds and why it suits this journal and its readers?\n- Does it include the required statements (original work, not under review elsewhere, conflicts of interest, funding, data availability) if the journal asks for them?\n- Is the tone formal and confident but not exaggerated, and is it under one page?"}, {"name": "Response to reviewers", "block": "SECTION CHECKS: RESPONSE TO REVIEWERS\n- Is each reviewer comment answered separately and in order, with the change made and where it appears (page, line or section)?\n- Is the tone polite and professional, including when I disagree? Disagreement should be supported with evidence or citations.\n- Are thanks brief and not repeated before every answer?\n- Is it clear which comments led to changes and which did not, and why?\n- Are phrases such as \"As the reviewer knows\" or \"This is obvious\" avoided?"}], "followups": [{"name": "Revise the whole section", "block": "Now revise my full text using your feedback. Keep my meaning, numbers, citations, equations and technical terms exactly as they are. Show the revised text first. Then list every change you made in a table with three columns: Original | Revised | Reason."}, {"name": "Light edit only", "block": "Revise my text with the smallest changes needed to correct errors of grammar, articles, tense, punctuation and word choice. Do not restructure sentences or paragraphs unless a sentence is unclear. Mark each change in [square brackets] so I can see it."}, {"name": "Explanation in Arabic", "block": "Explain my three most frequent errors in Arabic. For each one, give the rule in one or two sentences, one example from my text, and the corrected version, so that I can avoid the error in future papers."}, {"name": "Check my own revision", "block": "I have revised my text myself. Evaluate the new version with the same eight criteria and the same scale. Show the old and new scores side by side. Point out any errors that remain and any new errors I introduced."}, {"name": "Practice exercise from my own errors", "block": "Write a short exercise of 10 sentences based on the errors you found in my text. Each sentence should contain one error of the same kind. Do not show the answers until I send my corrections."}, {"name": "Reduce the word count", "block": "My text must be no longer than [number] words. Shorten it without removing any finding, number, citation or required element. First remove repetition and wordy phrases. Tell me the old and new word counts and what you removed."}, {"name": "Check consistency across the paper", "block": "List every key term, abbreviation and variable name in my text, and show where the same concept is written in different ways (for example \"firm performance\" and \"company performance\", or \"ROA\" defined twice). Recommend one form for each and do not change anything else."}, {"name": "Check British or American spelling", "block": "My target journal uses [American / British] English. List every word in my text that uses the other spelling (for example analyse/analyze, behaviour/behavior, centre/center, modelling/modeling) and give the correct form. Change nothing else."}, {"name": "Check the flow between paragraphs", "block": "For each paragraph of my text, write its main point in one short sentence. Then tell me where the connection between two paragraphs is missing or unclear, and suggest one linking sentence for each gap."}, {"name": "Final proofread", "block": "Act as a final proofreader. Do not comment on style or structure. List only definite errors: spelling, grammar, punctuation, spacing, duplicated words, mismatched brackets, and inconsistent numbers or abbreviations. Give each as Original / Corrected."}], "fields": [{"name": "Natural Sciences", "covers": "Physics, chemistry, biology, geology, biotechnology.", "block": "FIELD CONVENTIONS: NATURAL SCIENCES\nApply these conventions and do not mark them as errors:\n- Passive voice is normal in the method (\"Samples were centrifuged at 4,000 rpm\"). Active \"we\" is accepted by many journals in the introduction and discussion. Check that my choice is consistent.\n- Units follow the SI system, with a space between number and unit (25 °C, 10 mL, 3.5 mg/L), and the same unit form throughout.\n- Species names are in italics, with the genus written in full at first use and abbreviated afterwards (Escherichia coli, then E. coli).\n- Chemical names, formulas and gene and protein names follow the field's standard notation; do not change them.\n- Numbers with units are always numerals. Do not start a sentence with a numeral.\n- Measurement uncertainty and replicates are reported consistently (mean ± SD, n = 3).\n- Claims are limited to what the data show; \"demonstrates\" and \"confirms\" need strong evidence.\nAlso check: \"data\" used as plural if my journal requires it; \"affect\" (verb) versus \"effect\" (noun); \"fewer\" with countable nouns and \"less\" with uncountable nouns; \"respectively\" used correctly.\nCommon citation styles: ACS, RSC, Vancouver or numbered styles, Harvard."}, {"name": "Engineering and Computing", "covers": "All branches of engineering, computer science, information technology, cybersecurity, data science.", "block": "FIELD CONVENTIONS: ENGINEERING AND COMPUTING\nApply these conventions and do not mark them as errors:\n- Both active \"we\" (\"We propose a hybrid model...\") and passive voice are accepted; check consistency within each section.\n- Equations are part of the sentence and take punctuation; every symbol is defined at first use (\"where V is the voltage and R is the resistance\").\n- Figures, tables, equations and algorithms are referred to with capital letters and numbers (Fig. 3, Table 2, Eq. (4), Algorithm 1) in the journal's style.\n- Units follow SI, with a space between number and unit (5 kN, 2.4 GHz); variables in italics, units upright.\n- Technical terms, model names, software, programming languages and dataset names keep their original spelling and capitals (TensorFlow, MATLAB, ResNet-50, IEEE 802.11).\n- Performance claims are compared with a clear baseline and stated with the metric and value (\"improves accuracy from 91.2% to 94.6%\"), not \"much better\" or \"outperforms all methods\".\n- The contribution list in the introduction is specific and parallel in grammar.\nAlso check: \"proposed\" overused; \"the\" missing before \"proposed method\"; \"utilize\" where \"use\" is enough; \"based on\" used correctly; acronyms defined once and not redefined.\nCommon citation styles: IEEE (numbered), ACM, Elsevier numbered, APA in some applied journals."}, {"name": "Medicine and Health Sciences", "covers": "Medicine, dentistry, pharmacy, nursing, public health, allied health and rehabilitation sciences.", "block": "FIELD CONVENTIONS: MEDICINE AND HEALTH SCIENCES\nApply these conventions and do not mark them as errors:\n- Most journals use the IMRaD structure and structured abstracts (Background, Methods, Results, Conclusions). Check that my abstract follows the structure my journal requires.\n- Check whether the text reports the elements required by the relevant reporting guideline: CONSORT (randomized trials), STROBE (observational studies), PRISMA (systematic reviews and meta-analyses), STARD (diagnostic accuracy), CARE (case reports), COREQ or SRQR (qualitative research). Tell me if a required element seems missing from the language.\n- People-first and neutral language: \"patients with diabetes\", not \"diabetics\"; \"participants\", not \"subjects\" in human studies.\n- Drug names are generic names in lowercase (metformin), with brand names capitalised only if needed.\n- Statistical reporting includes effect sizes and confidence intervals (OR = 1.8, 95% CI 1.2-2.6).\n- Ethical approval, the approving committee and informed consent are stated.\n- Causal language (\"causes\", \"leads to\", \"reduces risk\") is used only for experimental designs; observational results use \"associated with\".\nAlso check: \"incidence\" versus \"prevalence\"; \"dose\" versus \"dosage\"; \"case\" (an episode) versus \"patient\" (a person); \"significant\" used only in the statistical sense.\nCommon citation styles: Vancouver (numbered), AMA, APA in nursing and some public health journals."}, {"name": "Business, Economics and Finance", "covers": "Finance, banking, accounting, economics, management, marketing, management information systems.", "block": "FIELD CONVENTIONS: BUSINESS, ECONOMICS AND FINANCE\nApply these conventions and do not mark them as errors:\n- Active \"we\" is standard in economics and finance journals, including single-author papers in many of them (\"We find that...\"). Management and marketing journals vary. Check consistency.\n- Results are usually reported in the present tense in economics and finance (\"Table 4 shows that leverage increases...\") and in the past tense in many management journals. Check consistency with my choice.\n- Variables are named the same way in the text, tables and hypotheses; abbreviations (ROA, ESG, GDP) are defined once.\n- Regression results are reported with the coefficient, its sign, the significance level and the economic magnitude (\"a one-standard-deviation increase in X is associated with a 2.3% decrease in Y\").\n- Causal language (\"impact\", \"effect\", \"drives\") is used only when the identification strategy supports it; otherwise \"is associated with\".\n- Hypotheses are directional and testable (\"H1: Board independence is negatively associated with...\").\n- Monetary amounts state the currency and year (JOD 2.5 million, USD in 2020 prices); fiscal years are labelled clearly.\nAlso check: \"firm\" and \"company\" used consistently; \"affect\" and \"effect\"; \"percent\" versus \"percentage points\"; \"data\" agreement; \"significant\" used only statistically; \"the impact of X on Y\" not \"the impact of X in Y\".\nCommon citation styles: APA, Harvard, Chicago author-date."}, {"name": "Education", "covers": "Education, curriculum and instruction, educational administration, special education, counselling.", "block": "FIELD CONVENTIONS: EDUCATION\nApply these conventions and do not mark them as errors:\n- Most journals follow APA 7th edition for style, numbers, statistics and references.\n- First person is accepted (\"I\" or \"we\") for the researcher's actions; avoid \"the researcher\" repeated throughout unless the journal requires it.\n- Constructs are named consistently (for example \"transformational leadership\", not alternating with \"transformative leadership\").\n- Questionnaire studies report the instrument, its source or adaptation, its dimensions, the response scale, and reliability (Cronbach's alpha) and validity.\n- Mean scores are interpreted with a stated scale (\"moderate (M = 3.21, SD = 0.64) on a five-point scale\"); use \"moderate\", not \"medium\".\n- Group differences are reported with the test and effect size, and described in plain words (\"female teachers rated ... higher than male teachers\"), not as \"in favor of females\".\n- Avoid literal translations common in Arab education research: \"from the point of view of teachers\" becomes \"as perceived by teachers\"; \"the degree of practicing\" becomes \"the extent to which ... practise\"; \"attributed to the variable of gender\" becomes \"by gender\".\n- Recommendations are specific and follow from the findings.\nAlso check: \"student\" versus \"learner\" used consistently; \"pupils\" (British, school) versus \"students\"; \"teacher's\" versus \"teachers'\".\nCommon citation style: APA 7th edition."}, {"name": "Social Sciences and Psychology", "covers": "Psychology, sociology, political science, media and communication, social work.", "block": "FIELD CONVENTIONS: SOCIAL SCIENCES AND PSYCHOLOGY\nApply these conventions and do not mark them as errors:\n- Psychology and much of the social sciences follow APA 7th edition: statistics in italics (M, SD, t, F, p), p values without a leading zero (p = .032), effect sizes reported.\n- Bias-free language: specific and respectful terms for groups; people-first language for disability where appropriate; \"participants\" for people in studies.\n- Qualitative research may use first person and the past tense for interviews, and present tense for themes; quotations from participants are reported accurately and anonymised.\n- Theoretical concepts are defined at first use and named consistently.\n- Correlational and survey results use \"associated with\", \"related to\", \"predicts\" (statistically), not \"causes\".\n- Political, social or cultural claims are supported by sources and phrased neutrally, without evaluative adjectives that state an opinion as a fact.\nAlso check: \"gender\" versus \"sex\" used as intended; \"ethnicity\" and \"nationality\" not confused; long noun strings (\"social media usage intention measurement scale\") broken up.\nCommon citation styles: APA (psychology, sociology, communication), Chicago or Harvard (political science, sociology)."}, {"name": "Humanities and Languages", "covers": "Arabic and English language and literature, linguistics, translation, history, philosophy.", "block": "FIELD CONVENTIONS: HUMANITIES AND LANGUAGES\nApply these conventions and do not mark them as errors:\n- First person (\"I argue that...\") and an argumentative voice are normal; the paper builds an argument rather than following IMRaD.\n- Literary works and texts are discussed in the literary present (\"In the novel, Saeed returns to Haifa...\"); historical events are in the past tense.\n- Titles of books and long works are in italics; titles of poems, articles and chapters in quotation marks.\n- Arabic names and terms follow one transliteration system consistently (for example IJMES or ALA-LC), with diacritics either used throughout or omitted throughout; Arabic terms are italicised and glossed at first use.\n- Quotations are integrated grammatically into my sentences; quotations of more than about 40 words (APA) or 4 lines (MLA, Chicago) are set as block quotations.\n- Translations into English are marked as mine or as the source translator's.\n- Each paragraph advances the argument; summary of sources is followed by analysis.\n- Linguistic examples are numbered and glossed in the field's standard format.\nAlso check: dates and centuries written consistently (the 19th century, AH/CE); \"which\" and \"that\"; long sentences in which the main claim is lost.\nCommon citation styles: MLA, Chicago (notes and bibliography), APA (linguistics, applied linguistics)."}, {"name": "Sharia and Islamic Studies", "covers": "Sharia, Islamic jurisprudence, Islamic economics and finance, Quranic and Hadith studies.", "block": "FIELD CONVENTIONS: SHARIA AND ISLAMIC STUDIES\nApply these conventions and do not mark them as errors:\n- Technical Arabic terms (fiqh, ijtihad, maqasid al-sharia, riba, gharar, sukuk, murabaha) are kept, italicised, transliterated consistently (IJMES or ALA-LC) and explained in English at first use.\n- Quranic references give the surah name and number and the verse (Q. 2:275 or al-Baqarah 2:275), in one consistent format, and name the English translation used.\n- Hadith references give the collection, book and number (Sahih al-Bukhari, no. 2083) in one consistent format.\n- Honorifics (peace be upon him, may Allah be pleased with him) follow the journal's policy; many international journals ask that they be written once, abbreviated in a note, or omitted. Check consistency.\n- Scholarly positions are attributed precisely (\"According to the Hanafi school...\", \"Ibn Taymiyyah argues...\") and differences of opinion are presented neutrally.\n- Religious or devotional expressions in the argument are replaced by academic phrasing where the journal is not devotional.\n- In Islamic finance papers, Arabic contract names are used consistently and conventional equivalents are not presented as identical.\nAlso check: \"Islamic\" versus \"Muslim\" (Islamic refers to the religion and its law; Muslim refers to people and societies); capitalisation of terms (Sharia or sharia, used consistently).\nCommon citation styles: Chicago (notes and bibliography), APA or Harvard in Islamic economics and finance."}, {"name": "Law", "covers": "Public, private, commercial and international law.", "block": "FIELD CONVENTIONS: LAW\nApply these conventions and do not mark them as errors:\n- Legal writing uses precise, defined terms. A term defined once (\"the Law\", \"the Company\") is used in exactly that form afterwards; synonyms are not used for variety.\n- Statutes, articles and cases are cited precisely in one consistent style (Article 21 of the Jordanian Civil Code No. 43 of 1976; case names in italics).\n- Translations of Arabic legal texts are marked as unofficial where applicable, and the Arabic term is given in brackets for key concepts where the English equivalent is not exact.\n- \"Shall\", \"may\" and \"must\" keep their legal meaning when quoting or drafting provisions; analysis uses ordinary academic English.\n- The argument is structured: issue, applicable rule, analysis, conclusion.\n- Comparative statements identify the jurisdictions compared and do not assume the reader knows the local system.\n- Opinions are presented as the author's argument (\"This article argues...\") and supported by authority.\nAlso check: \"jurisprudence\" (legal theory or case law) used correctly; \"legislator\" versus \"legislature\"; \"judgment\" spelling in British legal English; long sentences with several qualifications broken up.\nCommon citation styles: OSCOLA (UK and many international journals), The Bluebook (US), Chicago notes."}, {"name": "Architecture, Arts and Design", "covers": "Architecture, interior design, graphic design, fine arts, music.", "block": "FIELD CONVENTIONS: ARCHITECTURE, ARTS AND DESIGN\nApply these conventions and do not mark them as errors:\n- Papers may be practice-based, historical, theoretical or empirical; first person is common in practice-based and critical writing.\n- Visual material (plans, sections, photographs, artworks) is numbered, captioned, credited and referred to in the text; the text explains what the reader should notice in each image.\n- Names of buildings, artworks and exhibitions follow standard forms; titles of artworks are in italics with artist and date at first mention.\n- Descriptive and evaluative language is precise and supported (\"the north facade reduces solar gain by 18%\"), not only aesthetic adjectives (\"beautiful\", \"amazing\", \"unique\").\n- Technical terms (fenestration, typology, vernacular, parametric, composition) are used correctly and consistently.\n- Arabic place names and architectural terms (mashrabiya, iwan, riwaq) are transliterated consistently and explained at first use.\n- Measurements and areas use SI units (m², kWh/m²/year).\nAlso check: \"design\" used as noun and verb clearly; long descriptive passages without a clear argument; promotional tone in project descriptions.\nCommon citation styles: Chicago, Harvard, APA."}, {"name": "Agriculture and Environment", "covers": "Agriculture, food science, nutrition, veterinary science, environmental science.", "block": "FIELD CONVENTIONS: AGRICULTURE AND ENVIRONMENT\nApply these conventions and do not mark them as errors:\n- Passive voice is normal in materials and methods; active \"we\" is accepted by many journals elsewhere. Check consistency.\n- Scientific names of plants, animals and microorganisms are in italics, with the authority or full genus at first use where the journal requires it.\n- Experimental designs are named precisely (randomized complete block design with four replicates), and treatments are labelled consistently in text, tables and figures.\n- Units follow SI (kg/ha, t/ha, mg/kg, °C); concentrations and application rates use the same unit throughout.\n- Study sites give location, coordinates or region, climate and season.\n- Environmental and sustainability claims are quantified and limited to the study's scope; avoid general statements about \"saving the planet\".\n- Animal studies state ethical approval and follow ARRIVE guidelines where required.\nAlso check: \"yield\" and \"production\" used precisely; \"fertilizer\" spelling consistent with American or British English; \"effect of X on Y\".\nCommon citation styles: Harvard, APA, CSE, numbered Elsevier styles."}, {"name": "Mathematics and Statistics", "covers": "Pure and applied mathematics, statistics, actuarial science.", "block": "FIELD CONVENTIONS: MATHEMATICS AND STATISTICS\nApply these conventions and do not mark them as errors:\n- \"We\" is standard, even in single-author papers (\"We now prove...\"), and the present tense is used for statements, proofs and results.\n- Do not change any mathematical expression, symbol or equation. Only check the English around them.\n- Displayed equations are part of the sentence and take punctuation (a comma or full stop after the equation).\n- Do not start a sentence with a symbol (\"Let x be...\" rather than \"x is...\").\n- Every symbol is defined before or immediately after it is used, and the same symbol is not used for two meanings.\n- Standard phrases are used correctly: \"Let ... be\", \"Suppose that\", \"It follows that\", \"if and only if\", \"without loss of generality\", \"Q.E.D.\" or a proof symbol in the journal's style.\n- Theorem, Lemma, Proposition, Corollary, Definition and Remark are capitalised when numbered (Theorem 3.2) and used in their exact meaning.\n- Statistical terms are precise: \"estimator\" versus \"estimate\", \"significant\" only in the statistical sense, \"random variable\" versus \"realization\".\nAlso check: \"the\" before named theorems (\"the Cauchy-Schwarz inequality\"); \"which\" versus \"that\"; overuse of \"obviously\", \"clearly\" and \"trivially\".\nCommon citation styles: AMS, numbered styles; APA or Harvard in applied statistics."}]};
+const $ = (id) => document.getElementById(id);
+const WHOLE = "Whole paper";
+
+DATA.fields.forEach((f, i) => $("field").add(new Option(f.name, i)));
+$("field").add(new Option("Other / not listed", "other"));
+DATA.sections.forEach((s, i) => $("section").add(new Option(s.name, i)));
+$("section").add(new Option(WHOLE, "whole"));
+$("section").selectedIndex = 1; // Abstract
+
+DATA.followups.forEach((f) => {
+  const box = document.createElement("div");
+  box.className = "fu";
+  const firstLine = f.block.split("\n")[0];
+  const preview = firstLine.length > 140 ? firstLine.slice(0, 137) + "..." : firstLine;
+  box.innerHTML = "<strong></strong><p></p><div class='bar'><button class='small ghost'>Copy</button><span class='status'></span></div>";
+  box.querySelector("strong").textContent = f.name;
+  box.querySelector("p").textContent = preview;
+  const btn = box.querySelector("button");
+  const st = box.querySelector(".status");
+  btn.onclick = () => copyText(f.block, st);
+  $("followups").appendChild(box);
+});
+
+function val(name) { return document.querySelector(`input[name=${name}]:checked`).value; }
+
+function build() {
+  const fIdx = $("field").value;
+  const field = fIdx === "other" ? null : DATA.fields[fIdx];
+  const sIdx = $("section").value;
+  const section = sIdx === "whole" ? null : DATA.sections[sIdx];
+  const sectionName = section ? section.name : WHOLE;
+  const discipline = $("discipline").value.trim();
+  const fieldName = discipline || (field ? field.name : "[my field]");
+  const journal = $("journal").value.trim() || "not known";
+  const variety = val("variety");
+  const paper = $("paper").value.trim();
+  $("covers").textContent = field ? "Covers: " + field.covers : "No field add-on will be included.";
+
+  let t;
+  if (val("version") === "short") {
+    t = DATA.short
+      .replace("Field: [ ]", "Field: " + fieldName)
+      .replace("Section: [ ]", "Section: " + sectionName + ". English variety: " + variety);
+  } else {
+    t = DATA.full
+      .replace(/^- Field: .*$/m, "- Field: " + fieldName)
+      .replace(/^- Section pasted: .*$/m, "- Section pasted: " + sectionName)
+      .replace(/^- Target journal or style guide: .*$/m, "- Target journal or style guide: " + journal)
+      .replace(/^- English variety: .*$/m, "- English variety: " + variety)
+      .replace("FIELD ADD-ON\n\n", field ? field.block + "\n\n" : "")
+      .replace("SECTION ADD-ON\n\n", section ? section.block + "\n\n" : "");
+  }
+  if (paper) t = t.replace("[Paste your text here]", paper);
+  $("output").value = t;
+  const words = paper ? paper.split(/\s+/).length : 0;
+  $("paperCount").textContent = paper
+    ? `${words} words` + (words > 1500 ? " (long: consider pasting one section at a time)" : "") + ". Your text stays in your browser."
+    : "Your text stays in your browser. This page does not send or store anything.";
+  $("count").textContent = `${t.length.toLocaleString()} characters`;
+  $("status").textContent = "";
+}
+
+async function copyText(text, statusEl) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = text; document.body.appendChild(tmp); tmp.select();
+    document.execCommand("copy"); tmp.remove();
+  }
+  statusEl.textContent = "Copied";
+  setTimeout(() => { statusEl.textContent = ""; }, 2500);
+}
+
+$("copy").onclick = () => copyText($("output").value, $("status"));
+document.querySelectorAll("select, input, textarea.paper").forEach((el) => {
+  el.addEventListener("input", build);
+  el.addEventListener("change", build);
+});
+build();
+</script>
+</body>
+</html>
