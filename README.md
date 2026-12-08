@@ -4,6 +4,8 @@ This toolkit helps researchers in any field check the English of a paper before 
 
 The core of the toolkit is a set of plain-text prompts. Copy a prompt into any AI chat tool (ChatGPT, Claude, Gemini, Microsoft Copilot, DeepSeek or similar), paste a section of your paper, and you get a scored evaluation with concrete corrections. The prompts use no special formatting or features, so they work the same way in every tool.
 
+**Quickest way to start:** open the [Prompt Builder](https://mbanihani089-cell.github.io/English-Writing-for-academic-paper/), choose your field and section, and copy a ready-made prompt. A printable one-page [handout with a QR code](handout/Prompt-Builder-Handout.pdf) links to the same page.
+
 The toolkit also contains reference sheets you can use without any AI tool: a scoring rubric, a list of common errors, a guide to tense, voice and hedging, and a printable self-check list.
 
 ## Contents
@@ -17,6 +19,8 @@ The toolkit also contains reference sheets you can use without any AI tool: a sc
 | [reference/scoring-rubric.md](reference/scoring-rubric.md) | What a score of 1 to 5 means on each criterion |
 | [reference/common-errors.md](reference/common-errors.md) | Frequent errors in academic English by writers whose first language is Arabic, with corrections |
 | [reference/tense-voice-hedging.md](reference/tense-voice-hedging.md) | Which tense and voice to use in each section, and how to express certainty correctly |
+| [docs/index.html](docs/index.html) | The Prompt Builder web page (rebuild it with `python tools/build_site.py` after editing any prompt) |
+| [handout/Prompt-Builder-Handout.pdf](handout/Prompt-Builder-Handout.pdf) | One-page printable handout with a QR code to the Prompt Builder |
 | [reference/self-check-checklist.md](reference/self-check-checklist.md) | A one-page checklist to use before submission |
 
 ## How to use the prompts
