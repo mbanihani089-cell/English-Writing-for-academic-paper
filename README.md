@@ -22,6 +22,7 @@ The toolkit also contains reference sheets you can use without any AI tool: a sc
 | [docs/index.html](docs/index.html) | The Prompt Builder web page (rebuild it with `python tools/build_site.py` after editing any prompt) |
 | [handout/Prompt-Builder-Handout.pdf](handout/Prompt-Builder-Handout.pdf) | One-page printable handout with a QR code to the Prompt Builder |
 | [reference/self-check-checklist.md](reference/self-check-checklist.md) | A one-page checklist to use before submission |
+| [course-materials/](course-materials/) | The workshop itself: slide decks, workbooks, facilitator guides, practice scripts and rehearsal videos for each day, plus the online version of Days 3 and 4 |
 
 ## How to use the prompts
 

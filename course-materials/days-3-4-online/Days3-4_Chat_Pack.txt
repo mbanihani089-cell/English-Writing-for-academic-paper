@@ -1,0 +1,85 @@
+CHAT PACK: Days 3-4 online (16:00-19:00)
+Copy each block into the meeting chat when the run sheet says.
+
+=== 1. Welcome (15:50) ===
+Welcome to Days 3 and 4 of Academic Writing for Publication. We start at 16:00 and finish at 19:00, with a 10-minute break at 17:20. Please keep your microphone muted, and open the handout PDF: every exercise text is in it. While we wait, type your name and college in the chat.
+
+=== 2. Warm-up, slide 4 ===
+Put these sentences in order and type the six letters (for example: D B ...).
+A. This saving matters because the region draws most of its irrigation water from a falling aquifer.
+B. Across three seasons, plots under drip irrigation used 35% less water than flooded plots.
+C. Subsidies for equipment may therefore be needed before the method spreads.
+D. Drip irrigation reduced water use without lowering yields.
+E. Farmers, however, cited installation cost as the main barrier to adoption.
+F. Yet their yields were statistically indistinguishable.
+
+=== 3. Exercise 1, slide 9 ===
+Write ONE topic sentence for this paragraph and type it in the chat:
+a. In our sample, 62% of rural students reported unstable internet connections, compared with 18% of urban students.
+b. Rural students also submitted fewer assignments on time.
+c. Their final grades were, on average, 7 points lower.
+
+=== 4. Exercise 2, slide 12 (breakout rooms) ===
+In your room: rewrite this paragraph with AT MOST one linking word. One person pastes your version in the main chat when you return.
+"Banks hold cash to meet withdrawals. Moreover, cash is a buffer against shocks. Additionally, regulation affects cash levels. Furthermore, technology may change this. Consequently, the topic is important."
+
+=== 5. Exercise 3, slide 16 (with Poll 1) ===
+Rank from weakest (1) to strongest (5), then vote in the poll:
+A. The intervention improved reading scores.
+B. The intervention may have contributed to higher reading scores.
+C. The intervention clearly improved reading scores in all schools.
+D. The intervention appears to be associated with higher reading scores.
+E. The intervention is likely to have improved reading scores.
+
+=== 6. Exercise 4, slide 19 ===
+Combine these three findings into ONE sentence and type it in the chat. Pattern: Both D and E find X, whereas F reports Y, which suggests that...
+D. Author D (2018): flipped classrooms raised exam scores in engineering courses.
+E. Author E (2020): flipped classrooms raised exam scores in medicine.
+F. Author F (2023): no effect on exam scores in large first-year classes.
+
+=== 7. Break, slide 20 ===
+Break: 10 minutes. We restart at 17:30 with Day 4. Please have your current abstract ready: you will rewrite it at about 18:05.
+
+=== 8. Day 4 Exercise 1, slide 26 ===
+Which section? Type ten letters: I (introduction), M (methods), R (results), D (discussion).
+1. Few studies have examined...
+2. Participants were recruited through...
+3. Figure 2 shows that...
+4. One possible explanation is that...
+5. This study examines whether...
+6. We measured anxiety using...
+7. No significant difference was found between...
+8. In contrast to earlier work, we find...
+9. Previous studies have shown that...
+10. The sample consisted of...
+
+=== 9. Abstract rewrite, slide 30 ===
+Eight minutes: rewrite your own abstract in six sentences: (1) context, (2) gap, (3) aim, (4) method, (5) result WITH A NUMBER, (6) implication. Template on handout page 6. Then two volunteers please paste their result sentence here.
+
+=== 10. Day 4 Exercise 2, slide 33 (with Poll 2) ===
+Source (invented): "Urban trees lower summer street temperatures, but the effect depends on how dense the canopy is."
+A. Urban trees reduce summer street temperatures, but the effect depends on how thick the canopy is.
+B. Trees in cities always make streets cooler in summer.
+C. How much trees cool city streets in summer depends on canopy density (Author, Year).
+Which paraphrase is acceptable? Vote in the poll.
+
+=== 11. AI prompts and disclosure, slides 38–39 ===
+Prompts with limits:
+- "Correct the grammar, articles, and tense below. Do not change the meaning, terms, numbers, or citations. List every change."
+- "Explain the grammar errors in this paragraph so I can learn from them. Do not rewrite it."
+- "Is this claim stronger than the evidence I describe? Suggest a more cautious version."
+Disclosure statement to adapt:
+In preparing this manuscript, the authors used [tool name and version] to [purpose, for example, improve the grammar and readability of Sections 1 and 4]. The authors reviewed and edited all output and take full responsibility for the content of the publication.
+
+=== 12. Resources, slides 25 and 43 ===
+Resources:
+- Manchester Academic Phrasebank (free online): https://www.phrasebank.manchester.ac.uk
+- Swales & Feak, Academic Writing for Graduate Students
+- Glasman-Deal, Science Research Writing for Non-Native Speakers of English
+- Wallwork, English for Writing Research Papers
+- Sword, Stylish Academic Writing
+- Oxford Collocations Dictionary
+- Elsevier generative AI policy (updated Aug 2026) and Springer Nature AI policy: check your target journal's guide for authors.
+
+=== 13. Evaluation and close, slide 44 ===
+Thank you for four days of excellent work. Please complete the evaluation form before you leave (2 minutes): [PASTE FORM LINK]. Certificates will be sent [ADD HOW AND WHEN]. Write plainly, edit in passes, and keep your own voice. Dr. Mohammad Bani Hani, mbanihani089@gmail.com
